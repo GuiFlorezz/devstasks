@@ -2,12 +2,12 @@ import Header from './components/Header'
 import Dashboard from './pages/Dashboard'
 import './App.css'
 
-function App(){
+function App() {
   return (
-    <>
+    <div className="app">
       <Header />
       <Dashboard />
-    </>
+    </div>
   )
 }
 

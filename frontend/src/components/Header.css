@@ -1,0 +1,20 @@
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-brand h1{
+    font-size: 24px;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.header-brand p{
+    font-size: 14px;
+    margin: 0;
+    color: var(--text-secondary);
+}
