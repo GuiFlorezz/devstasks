@@ -2,3 +2,8 @@
   min-height: 100vh;
   background-color: var(--background);
 }
+
+.app-layout{
+  display: flex;
+  min-height: calc(100vh - 73px);
+}
