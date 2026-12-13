@@ -54,3 +54,34 @@
     font-size: 30px;
     color: var(--text-primary); 
 }
+
+@media (max-width: 900px){
+    .dashboard-stats{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px){
+    .dashboard{
+        padding: 20px 16px;
+    }
+    .dashboard-stats{
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 24px;
+    }
+    .dashboard-header{
+        align-items: flex-start;
+        gap: 16px;
+        flex-direction: column;
+    }
+    .dashboard-header h1{
+        font-size: 24px;
+    }
+    .dashboard-header button{
+        width: 100%;
+    }
+    .stat-card{
+        padding: 18px;
+    }
+}
