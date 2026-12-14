@@ -1,6 +1,9 @@
 import './Dashboard.css'
+import TaskForm from '../components/TaskForm'
+import { useState } from 'react'
 
 function Dashboard(){
+    const[isOpen, setIsOpen] = useState(false)
     return(
         <main className = "dashboard">
             <section className = "dashboard-header">
@@ -33,6 +36,8 @@ function Dashboard(){
                     <h2>3</h2>
                 </div>
             </section>
+
+            <TaskForm />
         </main>
     )
 }
