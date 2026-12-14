@@ -12,8 +12,14 @@ function Dashboard(){
                     <p>Acompanhe e organize suas tarefas</p>
                 </div>
 
-                <button>+ Nova Tarefa</button>
+                <button onClick={() => setIsOpen(true)}>
+                    + Nova Tarefa
+                </button>       
             </section>
+
+            {isOpen && (
+                <TaskForm onCancel={() => setIsOpen(false)}/>
+            )}
 
             <section className = "dashboard-stats">
                 <div className = "stat-card">
@@ -36,8 +42,6 @@ function Dashboard(){
                     <h2>3</h2>
                 </div>
             </section>
-
-            <TaskForm />
         </main>
     )
 }

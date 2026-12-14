@@ -1,4 +1,7 @@
-function TaskForm(){
+type TaskFormProps ={
+    onCancel: () => void
+}
+function TaskForm({onCancel}: TaskFormProps){
     return(
         <form>
             <h2>Nova Tarefa</h2>
@@ -20,7 +23,13 @@ function TaskForm(){
                 />
             </div>
 
-            <button type="submit">Criar tarefa</button>
+            <button type="submit">
+                Criar tarefa
+            </button>
+
+            <button type="button" onClick={onCancel}>
+                Cancelar
+            </button>
         </form>
     )
 }
