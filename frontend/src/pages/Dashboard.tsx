@@ -5,7 +5,12 @@ import { useState } from 'react'
 function Dashboard(){
     const[isOpen, setIsOpen] = useState(false)
     const [tasks, setTasks] = useState<
-        {id: number; title: string; description: string}[]
+        {
+            id: number
+            title: string
+            description: string
+            status: 'pendente' | 'Em andamento' | 'Concluída'
+        }[]
     >([])
 
      function addTask(title: string, description: string){
@@ -13,10 +18,34 @@ function Dashboard(){
             id: Date.now(),
             title: title,
             description: description,
+            status: 'pendente' as const,
         }
         setTasks((currentTasks) => [...currentTasks, newTask])
         setIsOpen(false)
      }
+
+     function updateTaskStatus(id: number, newStatus: 'pendente' | 'Em andamento' | 'Concluída'){
+        setTasks((currentTasks) =>
+            currentTasks.map((task) =>
+                task.id === id
+                    ? {...task, status: newStatus}
+                    : task
+            ) 
+        )
+     }
+
+     const pendingTasks = tasks.filter(
+        (task) => task.status === 'pendente'
+     ).length
+
+     const inProgressTasks = tasks.filter(
+        (task) => task.status === 'Em andamento'
+     ).length
+
+     const completedTasks = tasks.filter(
+        (task) => task.status === 'Concluída'
+     ).length
+     
     return(
         <main className = "dashboard">
             <section className = "dashboard-header">
@@ -45,17 +74,17 @@ function Dashboard(){
 
                 <div className = "stat-card">
                     <p>pendentes</p>
-                    <h2>5</h2>
+                    <h2>{pendingTasks}</h2>
                 </div>
 
                 <div className = "stat-card">
                     <p>Em andamento</p>
-                    <h2>4</h2>
+                    <h2>{inProgressTasks}</h2>
                 </div>
 
                 <div className = "stat-card">
                     <p>Concluídas</p>
-                    <h2>3</h2>
+                    <h2>{completedTasks}</h2>
                 </div>
             </section>
 
@@ -65,6 +94,17 @@ function Dashboard(){
                     <div key={task.id}>
                         <h3>{task.title}</h3>
                         <p>{task.description}</p>
+
+                        <select
+                            value={task.status}
+                            onChange={(event) =>
+                                updateTaskStatus(task.id, event.target.value as typeof task.status)
+                            }
+                        >
+                            <option value="pendente">pendente</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Concluída">Concluída</option>
+                        </select>
                     </div>
                 )
             )}
