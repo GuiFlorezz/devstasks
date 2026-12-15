@@ -91,7 +91,7 @@ function Dashboard(){
             <section className='task-section'>
                 <h2>Minhas Tarefas</h2>
                 {tasks.map((task) =>(
-                    <div key={task.id}>
+                    <div key={task.id} className='task-item'>
                         <h3>{task.title}</h3>
                         <p>{task.description}</p>
 

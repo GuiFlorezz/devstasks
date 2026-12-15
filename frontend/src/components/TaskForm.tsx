@@ -17,7 +17,7 @@ function TaskForm({onCancel, onAddTask}: TaskFormProps){
         <form onSubmit={handleSubmit}>
             <h2>Nova Tarefa</h2>
 
-            <div>
+            <div className="task-form-title">
                 <label htmlFor="title">Título</label>
                 <input
                 type="text"
@@ -29,7 +29,7 @@ function TaskForm({onCancel, onAddTask}: TaskFormProps){
                 />
             </div>
 
-            <div>
+            <div className="task-form-description">
                 <label htmlFor="description">Descrição</label>
                 <textarea
                     id="description"
@@ -40,11 +40,11 @@ function TaskForm({onCancel, onAddTask}: TaskFormProps){
                 />
             </div>
 
-            <button type="submit">
+            <button type="submit" className="button-task-creat">
                 Criar tarefa
             </button>
 
-            <button type="button" onClick={onCancel}>
+            <button type="button" onClick={onCancel} className="button-task-cancel">
                 Cancelar
             </button>
         </form>
