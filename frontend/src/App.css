@@ -7,3 +7,10 @@
   display: flex;
   min-height: calc(100vh - 73px);
 }
+
+@media (max-width: 768px){
+    .app-layout{
+      flex-direction: column;
+      width: 100%;
+    }
+}

@@ -90,24 +90,37 @@ function Dashboard(){
 
             <section className='task-section'>
                 <h2>Minhas Tarefas</h2>
-                {tasks.map((task) =>(
-                    <div key={task.id} className='task-item'>
+                {tasks.length === 0 ? (
+                <p className="empty-tasks">
+                    Você ainda não possui tarefas. Que tal criar sua primeira?
+                </p>
+            ) : (
+                tasks.map((task) => (
+                    <div key={task.id} className="task-item">
                         <h3>{task.title}</h3>
                         <p>{task.description}</p>
+
+                        <span className={`task-status ${task.status.toLowerCase().replace(' ', '-')}`}>
+                            {task.status}
+                        </span>
 
                         <select
                             value={task.status}
                             onChange={(event) =>
-                                updateTaskStatus(task.id, event.target.value as typeof task.status)
+                                updateTaskStatus(
+                                    task.id,
+                                    event.target.value as typeof task.status
+                                )
                             }
                         >
-                            <option value="pendente">pendente</option>
+                            <option value="Pendente">Pendente</option>
                             <option value="Em andamento">Em andamento</option>
                             <option value="Concluída">Concluída</option>
                         </select>
                     </div>
-                )
+                ))
             )}
+                
             </section>
         </main>
     )
