@@ -4,6 +4,7 @@ import { useState } from 'react'
 
 function Dashboard(){
     const[isOpen, setIsOpen] = useState(false)
+    const[editingTask, setEditingTask] = useState<number | null>(null)
     const [tasks, setTasks] = useState<
         {
             id: number
@@ -22,6 +23,7 @@ function Dashboard(){
         }
         setTasks((currentTasks) => [...currentTasks, newTask])
         setIsOpen(false)
+
      }
 
      function updateTaskStatus(id: number, newStatus: 'pendente' | 'Em andamento' | 'Concluída'){
@@ -32,6 +34,13 @@ function Dashboard(){
                     : task
             ) 
         )
+        setEditingTask(null)
+        setIsOpen(false)
+     }
+
+     function handleEditTask(TaskId: number){
+        setEditingTask(TaskId)
+        setIsOpen(true)
      }
 
      const pendingTasks = tasks.filter(
@@ -45,6 +54,10 @@ function Dashboard(){
      const completedTasks = tasks.filter(
         (task) => task.status === 'Concluída'
      ).length
+
+     const taskBeingEdited = tasks.find(
+        (task) => task.id === editingTask
+     )
      
     return(
         <main className = "dashboard">
@@ -61,8 +74,16 @@ function Dashboard(){
 
             {isOpen && (
                 <TaskForm 
-                    onCancel={() => setIsOpen(false)}
+                    onCancel={() => {
+                        setIsOpen(false)
+                        setEditingTask(null)
+                    }}
                     onAddTask={addTask}
+                    //onUpdateTask={}  //======= Arrumar ======
+                    initialTitle={taskBeingEdited?.title}
+                    initialDescription={taskBeingEdited?.description}
+                    isEditing={editingTask !== null}
+                    
                 />
             )}
 
