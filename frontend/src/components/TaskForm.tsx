@@ -34,7 +34,7 @@ function TaskForm({
         <form onSubmit={handleSubmit}>
             <h2>{isEditing ? 'Editar tarefa' : 'Nova tarefa'}</h2>
 
-            <div>
+            <div className="task-form-title">
                 <label htmlFor="title">Título</label>
                 <input
                 type="text"
@@ -46,7 +46,7 @@ function TaskForm({
                 />
             </div>
 
-            <div>
+            <div className="task-form-description">
                 <label htmlFor="description">Descrição</label>
                 <textarea
                     id="description"
@@ -59,9 +59,10 @@ function TaskForm({
 
             <button type="submit" className="button-task-creat">
                 {isEditing ? 'Salvar alterações' : 'Criar tarefa'}
+                
             </button>
 
-            <button type="button" onClick={onCancel}>
+            <button type="button" onClick={onCancel} className="button-task-cancel">
                 Cancelar
             </button>
         </form>

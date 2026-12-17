@@ -55,6 +55,150 @@
     color: var(--text-primary); 
 }
 
+/*===Task-Section===*/
+.task-section{
+    margin-top: 32px;
+}
+
+.task-section h2{
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: var(--text-primary);
+}
+
+.task-item{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.task-item h3{
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.task-item p{
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+.task-item select{
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text-primary);
+    cursor: pointer;
+}
+/*=====================================*/
+
+/*============TASK-FORM================*/
+.task-form-title,
+.task-form-description{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.task-form-title label,
+.task-form-description label{
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.task-form-title input,
+.task-form-description textarea{
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.task-form-title input:focus,
+.task-form-description textarea:focus{
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.task-form-description textarea{
+    min-height: 110px;
+    resize: vertical;
+}
+
+/*=========BUTTON=========*/
+
+.button-task-creat,
+.button-task-cancel {
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.button-task-creat {
+  background-color: var(--primary);
+  color: white;
+  border: 1px solid var(--primary);
+}
+
+.button-task-creat:hover {
+  background-color: #4338CA;
+  transform: translateY(-1px);
+}
+
+.button-task-cancel {
+  background-color: var(--surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  margin-left: 10px;
+}
+
+.button-task-cancel:hover {
+  background-color: var(--background);
+}
+
+/*============TASK-STATUS============*/
+.task-status{
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+.task-status.pendente{
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+.task-status.em-andamento{
+    background-color: #DBEAFE;
+    color: #1E40AF;
+}
+.task-status.concluída{
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+/*============EMPTY-TASK(QUANDO NA HA CARDS DE TAREFAS============*/
+.empty-tasks{
+    background-color: var(--surface);
+    border: 1px dashed var(--border);
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 0;
+}
 @media (max-width: 900px){
     .dashboard-stats{
         grid-template-columns: repeat(2, 1fr);
@@ -83,5 +227,13 @@
     }
     .stat-card{
         padding: 18px;
+    }
+    .task-item{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .task-item select {
+        width: 100%;
     }
 }
